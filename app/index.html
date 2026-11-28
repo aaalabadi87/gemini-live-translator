@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.run https://cdn.jsdelivr.net blob:; worker-src blob:; connect-src wss://generativelanguage.googleapis.com https://generativelanguage.googleapis.com https://esm.run https://cdn.jsdelivr.net; media-src blob: 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مترجم فوري">
+<meta name="author" content="Abdalla Abbadi <a.abbadi@edcad.ae>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>المترجم الفوري — Live Translator</title>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"></div>
+    <div>
+      <h1>المترجم الفوري</h1>
+      <p class="sub">Gemini Live API — ترجمة صوتية لحظية</p>
+    </div>
+  </div>
+  <div id="status" class="status idle">جاهز</div>
+</header>
+
+<main>
+  <section class="settings">
+    <details id="keyBox">
+      <summary>⚙️ إعداد المفتاح واللغة</summary>
+      <label for="apiKey">مفتاح Gemini API (يُحفظ على جهازك فقط)
+        <input id="apiKey" type="password" inputmode="text" autocomplete="off" placeholder="AQ... أو AIza...">
+      </label>
+      <label for="targetLang">لغة الترجمة
+        <select id="targetLang">
+          <option value="ar" selected>العربية (ar)</option>
+          <option value="en">الإنجليزية (en)</option>
+          <option value="fr">الفرنسية (fr)</option>
+          <option value="es">الإسبانية (es)</option>
+          <option value="tr">التركية (tr)</option>
+          <option value="de">الألمانية (de)</option>
+          <option value="ru">الروسية (ru)</option>
+          <option value="ur">الأردية (ur)</option>
+          <option value="hi">الهندية (hi)</option>
+          <option value="fa">الفارسية (fa)</option>
+          <option value="zh-Hans">الصينية (zh-Hans)</option>
+          <option value="ja">اليابانية (ja)</option>
+          <option value="ko">الكورية (ko)</option>
+        </select>
+      </label>
+      <div class="row">
+        <label class="switch"><input id="handsFree" type="checkbox"><span>وضع الاستماع المستمر</span></label>
+      </div>
+      <p class="hint">احصل على مفتاح مجاني من
+        <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">aistudio.google.com/api-keys</a>.
+        <br>للاستخدام العام الآمن يُنصح بـ ephemeral tokens (راجع SECURITY.md).</p>
+    </details>
+  </section>
+
+  <section class="controls">
+    <button id="talkBtn" class="bigbtn talk" aria-label="اضغط باستمرار وتحدث">
+      <span class="icon">🎙️</span>
+      <span class="txt">اضغط واستمر بالتحدث</span>
+    </button>
+    <button id="replayBtn" class="bigbtn replay" aria-label="إعادة الصوت">
+      <span class="icon">🔊</span>
+      <span class="txt">إعادة الصوت</span>
+    </button>
+  </section>
+
+  <section class="transcripts">
+    <div class="card">
+      <h2>سماعتك</h2>
+      <p id="srcText" class="empty">سيظهر هنا ما تقوله...</p>
+    </div>
+    <div class="card accent">
+      <h2>الترجمة</h2>
+      <p id="outText" class="empty">ستظهر الترجمة هنا...</p>
+    </div>
+  </section>
+
+  <p id="err" class="err" hidden></p>
+</main>
+
+<footer>
+  <p>© 2026 <strong>Abdalla Abbadi</strong> — <a href="mailto:a.abbadi@edcad.ae">a.abbadi@edcad.ae</a></p>
+  <p class="small">يعمل بتقنية Gemini Live API من Google · جميع الحقوق محفوظة</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

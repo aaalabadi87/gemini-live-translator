@@ -1,0 +1,12 @@
+{
+  "appId": "ae.edcad.abbadi.livetranslate",
+  "appName": "المترجم الفوري",
+  "author": "Abdalla Abbadi <a.abbadi@edcad.ae>",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

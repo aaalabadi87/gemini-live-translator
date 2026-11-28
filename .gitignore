@@ -1,0 +1,23 @@
+# مفاتيح وأسرار — لا تُرفع أبداً
+api_key.txt
+*.key
+.env
+secrets/
+
+# ثنائيات وسجلات محلية
+*.pcm
+translations_log.txt
+__pycache__/
+ls_ports.py
+ps_*.ps1
+
+# نسخ capacitor المحلية (تُبنى تلقائياً في CI)
+node_modules/
+www/
+android/
+ios/
+.vscode/
+
+# أنظمة
+.DS_Store
+Thumbs.db

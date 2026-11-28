@@ -1,0 +1,20 @@
+{
+  "name": "المترجم الفوري — Live Translator",
+  "short_name": "مترجم فوري",
+  "description": "ترجمة فورية صوتية لحظية عبر Gemini Live API",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["utilities", "productivity"],
+  "author": "Abdalla Abbadi <a.abbadi@edcad.ae>",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

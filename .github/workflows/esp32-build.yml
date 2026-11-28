@@ -1,0 +1,42 @@
+name: Build ESP32 firmware
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "esp32/**"
+      - ".github/workflows/esp32-build.yml"
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        board:
+          - { fqbn: "esp32:esp32:esp32", name: "ESP32-Classic" }
+          - { fqbn: "esp32:esp32:esp32s3", name: "ESP32-S3" }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=/usr/local/bin sh
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@2.0.17
+
+      - name: Install libraries
+        run: arduino-cli lib install "WebSockets" "ArduinoJson"
+
+      - name: Compile firmware (${{ matrix.board.name }})
+        run: arduino-cli compile --fqbn ${{ matrix.board.fqbn }} esp32/gemini_live_translate --warnings none
+
+      - name: Upload compiled binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: esp32-firmware-${{ matrix.board.name }}
+          path: esp32/gemini_live_translate/build
