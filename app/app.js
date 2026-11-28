@@ -259,6 +259,10 @@ async function ensureSdk() {
 
 async function connectSession() {
   if (state.session || state.connecting) return state.session;
+  /* اقرأ المفتاح مباشرة من الحقل لحظة الاتصال (وليس من حدث التغيير فقط) */
+  const typed = keyInput.value.trim();
+  if (typed) state.apiKey = typed;
+  if (state.apiKey) localStorage.setItem("glt_api_key", state.apiKey);
   if (!state.apiKey) {
     showErr("أدخل مفتاح Gemini API من قسم الإعداد أولاً.");
     $("keyBox").open = true;
@@ -428,10 +432,12 @@ handsFree.addEventListener("change", () => {
 });
 
 keyInput.value = state.apiKey;
-keyInput.addEventListener("change", () => {
+const saveKey = () => {
   state.apiKey = keyInput.value.trim();
-  localStorage.setItem("glt_api_key", state.apiKey);
-});
+  if (state.apiKey) localStorage.setItem("glt_api_key", state.apiKey);
+};
+keyInput.addEventListener("input", saveKey);
+keyInput.addEventListener("change", saveKey);
 langSel.value = state.lang;
 langSel.addEventListener("change", async () => {
   state.lang = langSel.value;
