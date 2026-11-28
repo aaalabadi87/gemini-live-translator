@@ -30,7 +30,7 @@ jobs:
           arduino-cli core install esp32:esp32@2.0.17
 
       - name: Install libraries
-        run: arduino-cli lib install "WebSockets" "ArduinoJson"
+        run: arduino-cli lib install "WebSockets" "ArduinoJson@6.21.5"
 
       - name: Compile firmware (${{ matrix.board.name }})
         run: arduino-cli compile --fqbn ${{ matrix.board.fqbn }} esp32/gemini_live_translate --warnings none
