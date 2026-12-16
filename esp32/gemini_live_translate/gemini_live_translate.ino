@@ -46,7 +46,7 @@ const char *TARGET_LANG = "ar";                    // لغة الترجمة: ar,
 /* ------------------------------ الثوابت ---------------------------------- */
 const char *WS_HOST = "generativelanguage.googleapis.com";
 const uint16_t WS_PORT = 443;
-const char *MODEL_NAME = "models/gemini-3.5-live-translate-preview";
+const char *MODEL_NAME = "models/gemini-4-live-translate";
 const int IN_RATE = 16000;              // مايك: PCM 16k mono int16
 const int OUT_RATE = 24000;             // سماعة: PCM 24k mono int16
 const size_t MIC_CHUNK = 960;           // 60ms @ 16k لكل إرسال
