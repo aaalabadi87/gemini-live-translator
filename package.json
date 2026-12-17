@@ -10,7 +10,7 @@
     "build:android": "node scripts/prepare-www.js && npx cap add android && npx cap sync android && cd android && ./gradlew assembleDebug"
   },
   "devDependencies": {
-    "@capacitor/android": "^6.2.0",
+    "@capacitor/android": "^9.2.0",
     "@capacitor/cli": "^6.2.0",
     "@capacitor/core": "^6.2.0"
   }
