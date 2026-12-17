@@ -6,7 +6,7 @@
  * ==========================================================================*/
 "use strict";
 
-const MODEL_TRANSLATE = "gemini-3.5-live-translate-preview";
+const MODEL_TRANSLATE = "gemini-4-live-translate";
 const IN_RATE = 16000;   // الإدخال المطلوب: PCM 16k mono int16
 const OUT_RATE = 24000;  // الإخراج من الخدمة: PCM 24k mono int16
 const CHUNK_MS = 100;    // مقاطع 100ms كما توصي الوثائق الرسمية
