@@ -19,7 +19,7 @@ jobs:
           - { fqbn: "esp32:esp32:esp32s3", name: "ESP32-S3" }
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install arduino-cli
         run: |
